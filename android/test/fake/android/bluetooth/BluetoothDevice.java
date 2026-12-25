@@ -1,0 +1,4 @@
+package android.bluetooth;
+import android.content.Context; public class BluetoothDevice { public static final int TRANSPORT_LE=2; public static final String EXTRA_DEVICE="d", ACTION_ACL_CONNECTED="up", ACTION_ACL_DISCONNECTED="down"; public String name,address; public Radio radio; public BluetoothDevice(String n,String a,Radio r){name=n;address=a;radio=r;}
+ public String getName(){return name;} public String getAddress(){return address;} public BluetoothGatt connectGatt(Context c,boolean auto,BluetoothGattCallback cb,int t){return new BluetoothGatt(radio,cb);} 
+ /** the simulated mouse end */ public interface Radio { boolean near(); boolean hasService(); byte[] message(byte[] m); boolean blocked(); int failFirst(); boolean lateDrop(); int plain(); } }

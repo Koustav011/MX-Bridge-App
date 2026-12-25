@@ -1,0 +1,235 @@
+{
+ "format": "mx-bridge.profiles",
+ "version": 1,
+ "profiles": {
+  "windows": {
+   "theme": "signal",
+   "mode": "dark",
+   "size": "large",
+   "opacity": 70,
+   "tabletGap": "large",
+   "showMouse": false,
+   "showBattery": true,
+   "motion": "off",
+   "compact": true,
+   "delay": 3,
+   "alwaysOnTop": false,
+   "startAtLogin": true,
+   "tray": true,
+   "listen": false,
+   "phoneLayout": "expanded",
+   "refresh": "15",
+   "low": false,
+   "critical": false,
+   "full": true,
+   "channels": [
+    {
+     "label": "Meeting room",
+     "icon": "mac",
+     "shortcut": "Ctrl+Alt+1"
+    },
+    {
+     "label": "Kitchen tablet",
+     "icon": "tab",
+     "shortcut": "Alt+Shift+K"
+    },
+    {
+     "label": "",
+     "icon": "phone",
+     "shortcut": ""
+    }
+   ]
+  },
+  "androidTablet": {
+   "theme": "signal",
+   "mode": "dark",
+   "size": "large",
+   "opacity": 70,
+   "tabletGap": "large",
+   "showMouse": false,
+   "showBattery": true,
+   "motion": "off",
+   "compact": true,
+   "delay": 3,
+   "alwaysOnTop": false,
+   "startAtLogin": true,
+   "tray": true,
+   "listen": false,
+   "phoneLayout": "expanded",
+   "refresh": "15",
+   "low": false,
+   "critical": false,
+   "full": true,
+   "channels": [
+    {
+     "label": "Meeting room",
+     "icon": "mac",
+     "shortcut": "Ctrl+Alt+1"
+    },
+    {
+     "label": "Kitchen tablet",
+     "icon": "tab",
+     "shortcut": "Alt+Shift+K"
+    },
+    {
+     "label": "",
+     "icon": "phone",
+     "shortcut": ""
+    }
+   ]
+  },
+  "androidPhone": {
+   "theme": "signal",
+   "mode": "dark",
+   "size": "large",
+   "opacity": 70,
+   "tabletGap": "large",
+   "showMouse": false,
+   "showBattery": true,
+   "motion": "off",
+   "compact": true,
+   "delay": 3,
+   "alwaysOnTop": false,
+   "startAtLogin": true,
+   "tray": true,
+   "listen": false,
+   "phoneLayout": "expanded",
+   "refresh": "15",
+   "low": false,
+   "critical": false,
+   "full": true,
+   "channels": [
+    {
+     "label": "Meeting room",
+     "icon": "mac",
+     "shortcut": "Ctrl+Alt+1"
+    },
+    {
+     "label": "Kitchen tablet",
+     "icon": "tab",
+     "shortcut": "Alt+Shift+K"
+    },
+    {
+     "label": "",
+     "icon": "phone",
+     "shortcut": ""
+    }
+   ]
+  },
+  "macOS": {
+   "theme": "signal",
+   "mode": "dark",
+   "size": "large",
+   "opacity": 70,
+   "tabletGap": "large",
+   "showMouse": false,
+   "showBattery": true,
+   "motion": "off",
+   "compact": true,
+   "delay": 3,
+   "alwaysOnTop": false,
+   "startAtLogin": true,
+   "tray": true,
+   "listen": false,
+   "phoneLayout": "expanded",
+   "refresh": "15",
+   "low": false,
+   "critical": false,
+   "full": true,
+   "channels": [
+    {
+     "label": "Meeting room",
+     "icon": "mac",
+     "shortcut": "Ctrl+Alt+1"
+    },
+    {
+     "label": "Kitchen tablet",
+     "icon": "tab",
+     "shortcut": "Alt+Shift+K"
+    },
+    {
+     "label": "",
+     "icon": "phone",
+     "shortcut": ""
+    }
+   ]
+  },
+  "iPhone": {
+   "theme": "signal",
+   "mode": "dark",
+   "size": "large",
+   "opacity": 70,
+   "tabletGap": "large",
+   "showMouse": false,
+   "showBattery": true,
+   "motion": "off",
+   "compact": true,
+   "delay": 3,
+   "alwaysOnTop": false,
+   "startAtLogin": true,
+   "tray": true,
+   "listen": false,
+   "phoneLayout": "expanded",
+   "refresh": "15",
+   "low": false,
+   "critical": false,
+   "full": true,
+   "channels": [
+    {
+     "label": "Meeting room",
+     "icon": "mac",
+     "shortcut": "Ctrl+Alt+1"
+    },
+    {
+     "label": "Kitchen tablet",
+     "icon": "tab",
+     "shortcut": "Alt+Shift+K"
+    },
+    {
+     "label": "",
+     "icon": "phone",
+     "shortcut": ""
+    }
+   ]
+  },
+  "iPad": {
+   "theme": "signal",
+   "mode": "dark",
+   "size": "large",
+   "opacity": 70,
+   "tabletGap": "large",
+   "showMouse": false,
+   "showBattery": true,
+   "motion": "off",
+   "compact": true,
+   "delay": 3,
+   "alwaysOnTop": false,
+   "startAtLogin": true,
+   "tray": true,
+   "listen": false,
+   "phoneLayout": "expanded",
+   "refresh": "15",
+   "low": false,
+   "critical": false,
+   "full": true,
+   "channels": [
+    {
+     "label": "Meeting room",
+     "icon": "mac",
+     "shortcut": "Ctrl+Alt+1"
+    },
+    {
+     "label": "Kitchen tablet",
+     "icon": "tab",
+     "shortcut": "Alt+Shift+K"
+    },
+    {
+     "label": "",
+     "icon": "phone",
+     "shortcut": ""
+    }
+   ]
+  }
+ },
+ "last": "windows"
+}

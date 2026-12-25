@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="1600" version="1.7">
+<BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="937C6CF0243FA7CAA620816D" BuildableName="MX Bridge.app" BlueprintName="MXBridgeMac" ReferencedContainer="container:MXBridge.xcodeproj"/></BuildActionEntry></BuildActionEntries></BuildAction>
+<TestAction buildConfiguration="Debug" shouldUseLaunchSchemeArgsEnv="YES"></TestAction>
+<LaunchAction buildConfiguration="Debug"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="937C6CF0243FA7CAA620816D" BuildableName="MX Bridge.app" BlueprintName="MXBridgeMac" ReferencedContainer="container:MXBridge.xcodeproj"/></BuildableProductRunnable></LaunchAction>
+<ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
+</Scheme>

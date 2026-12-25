@@ -1,0 +1,2 @@
+package android.bluetooth;
+import java.util.*; public class BluetoothManager { public BluetoothAdapter a=new BluetoothAdapter(); public List<BluetoothDevice> up=new ArrayList<BluetoothDevice>(); public BluetoothAdapter getAdapter(){return a;} public List<BluetoothDevice> getConnectedDevices(int p){return up;} }

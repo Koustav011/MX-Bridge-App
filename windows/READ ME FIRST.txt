@@ -1,0 +1,90 @@
+MX BRIDGE 2.2 - for the Logitech MX Master 3S
+
+The bar you know, now with a Control Center and six themes. Your version 2.1
+stays on your PC until you delete it. If this one lets you down, see GO BACK.
+
+
+UPDATE FROM AN EARLIER VERSION (about 2 minutes)
+
+1. Leave the bar you use now open.
+
+2. Right-click the zip file > Properties > tick "Unblock" (if you see it) > OK.
+
+3. Right-click the zip > Extract All. Put the new "MX-Bridge" folder near your
+   earlier one, not inside it.
+
+4. Double-click "2 - Start the widget" in the new folder. It asks whether to
+   close the earlier one. Choose OK. Your names, settings, shortcuts, the bar's
+   place and "Start with Windows" move over.
+
+It looks the same at first: Studio stays your theme until you pick another.
+
+
+FIRST SET UP (about 5 minutes on each PC)
+
+1. Right-click the zip file > Properties > tick "Unblock" (if you see it) > OK.
+
+2. Right-click the zip > Extract All. Put the "MX-Bridge" folder where you want
+   to keep it, for example in Documents.
+
+3. Double-click "2 - Start the widget".
+
+4. The battery should show within a few seconds. "--%" means the mouse hasn't
+   given a figure. If it stays that way, double-click "1 - Check the mouse".
+
+5. Right-click the bar and tick "Start with Windows".
+
+
+THE CONTROL CENTER
+
+Double-click the mouse picture on the bar, or right-click the bar and choose
+"Control Center".
+
+- Appearance: six themes, colours, size, opacity, mouse picture, battery.
+- Devices: names, pictures and shortcuts for the three channels.
+- Behaviour: animations, compact mode, always on top, start with Windows.
+- Battery: when to read it, when to tell you.
+- Profiles: export, import, check the mouse.
+
+The preview shows every change first. Apply puts it on the bar at once. Cancel
+leaves the bar as it was. Reset asks twice and keeps names and shortcuts.
+Nothing in the Control Center sends the mouse anywhere.
+
+Take your settings to another device: Profiles > Export. The file has a part
+for each kind of device and holds the names you typed, so keep it to yourself.
+On the other device choose Import, look at the summary, then take only the
+theme or everything. Shortcuts and "Start with Windows" are taken over only if
+you switch that on. "Bring back" undoes the last import.
+
+"Settings editor (optional)" opens in a browser. It works offline and only
+writes such files. It can't reach the mouse or the bar.
+
+
+USING IT
+
+- Click a device to send the mouse there.
+- Drag the notch with the three dots to move the bar. Nothing else moves it, and
+  a click on the notch does nothing.
+- Pressed a device by mistake? Keep holding, pull away and let go. It won't switch.
+- Filled shape with a tick: the mouse is on this PC. That is confirmed.
+- Outline with an arrow: this PC sent the mouse there. It can't see whether it
+  arrived.
+- Red mark: the switch failed, or the mouse came back within a few seconds.
+- Clock beside the percentage: the last known battery, not a new reading.
+- Hover over the battery to see when it was read.
+
+
+GO BACK TO 2.1
+
+1. Right-click the new bar and untick "Start with Windows".
+2. Right-click it again and choose "Close the widget".
+3. In the old MouseSwitcher2 folder, double-click "2 - Start the widget".
+4. Right-click the old bar and tick "Start with Windows".
+
+Version 2.1 kept its own settings in its own folder. To remove MX Bridge
+completely, delete the MX-Bridge folder afterwards.
+
+
+The source is in program\src. It uses no internet and needs no admin rights.
+Windows' own compiler turns it into MouseSwitcher2.exe on your PC.
+MX Bridge is an independent project. It is not made or endorsed by Logitech.

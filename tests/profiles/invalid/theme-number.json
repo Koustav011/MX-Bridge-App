@@ -1,0 +1,235 @@
+{
+ "format": "mx-bridge.profiles",
+ "version": 1,
+ "profiles": {
+  "windows": {
+   "theme": 3,
+   "mode": "system",
+   "size": "medium",
+   "opacity": 100,
+   "tabletGap": "normal",
+   "showMouse": true,
+   "showBattery": true,
+   "motion": "system",
+   "compact": false,
+   "delay": 1.5,
+   "alwaysOnTop": true,
+   "startAtLogin": false,
+   "tray": false,
+   "listen": true,
+   "phoneLayout": "compact",
+   "refresh": "30",
+   "low": true,
+   "critical": true,
+   "full": false,
+   "channels": [
+    {
+     "label": "",
+     "icon": "usb",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "tab",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "pc",
+     "shortcut": ""
+    }
+   ]
+  },
+  "androidTablet": {
+   "theme": "studio",
+   "mode": "system",
+   "size": "medium",
+   "opacity": 100,
+   "tabletGap": "normal",
+   "showMouse": true,
+   "showBattery": true,
+   "motion": "system",
+   "compact": false,
+   "delay": 1.5,
+   "alwaysOnTop": true,
+   "startAtLogin": false,
+   "tray": false,
+   "listen": true,
+   "phoneLayout": "compact",
+   "refresh": "30",
+   "low": true,
+   "critical": true,
+   "full": false,
+   "channels": [
+    {
+     "label": "",
+     "icon": "usb",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "tab",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "pc",
+     "shortcut": ""
+    }
+   ]
+  },
+  "androidPhone": {
+   "theme": "studio",
+   "mode": "system",
+   "size": "medium",
+   "opacity": 100,
+   "tabletGap": "normal",
+   "showMouse": true,
+   "showBattery": true,
+   "motion": "system",
+   "compact": false,
+   "delay": 1.5,
+   "alwaysOnTop": true,
+   "startAtLogin": false,
+   "tray": false,
+   "listen": true,
+   "phoneLayout": "compact",
+   "refresh": "30",
+   "low": true,
+   "critical": true,
+   "full": false,
+   "channels": [
+    {
+     "label": "",
+     "icon": "usb",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "tab",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "pc",
+     "shortcut": ""
+    }
+   ]
+  },
+  "macOS": {
+   "theme": "studio",
+   "mode": "system",
+   "size": "medium",
+   "opacity": 100,
+   "tabletGap": "normal",
+   "showMouse": true,
+   "showBattery": true,
+   "motion": "system",
+   "compact": false,
+   "delay": 1.5,
+   "alwaysOnTop": true,
+   "startAtLogin": false,
+   "tray": false,
+   "listen": true,
+   "phoneLayout": "compact",
+   "refresh": "30",
+   "low": true,
+   "critical": true,
+   "full": false,
+   "channels": [
+    {
+     "label": "",
+     "icon": "usb",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "tab",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "pc",
+     "shortcut": ""
+    }
+   ]
+  },
+  "iPhone": {
+   "theme": "studio",
+   "mode": "system",
+   "size": "medium",
+   "opacity": 100,
+   "tabletGap": "normal",
+   "showMouse": true,
+   "showBattery": true,
+   "motion": "system",
+   "compact": false,
+   "delay": 1.5,
+   "alwaysOnTop": true,
+   "startAtLogin": false,
+   "tray": false,
+   "listen": true,
+   "phoneLayout": "compact",
+   "refresh": "30",
+   "low": true,
+   "critical": true,
+   "full": false,
+   "channels": [
+    {
+     "label": "",
+     "icon": "usb",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "tab",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "pc",
+     "shortcut": ""
+    }
+   ]
+  },
+  "iPad": {
+   "theme": "studio",
+   "mode": "system",
+   "size": "medium",
+   "opacity": 100,
+   "tabletGap": "normal",
+   "showMouse": true,
+   "showBattery": true,
+   "motion": "system",
+   "compact": false,
+   "delay": 1.5,
+   "alwaysOnTop": true,
+   "startAtLogin": false,
+   "tray": false,
+   "listen": true,
+   "phoneLayout": "compact",
+   "refresh": "30",
+   "low": true,
+   "critical": true,
+   "full": false,
+   "channels": [
+    {
+     "label": "",
+     "icon": "usb",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "tab",
+     "shortcut": ""
+    },
+    {
+     "label": "",
+     "icon": "pc",
+     "shortcut": ""
+    }
+   ]
+  }
+ },
+ "last": "windows"
+}

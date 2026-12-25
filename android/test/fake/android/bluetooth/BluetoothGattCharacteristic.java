@@ -1,0 +1,3 @@
+package android.bluetooth;
+import java.util.UUID; public class BluetoothGattCharacteristic { public static final int PROPERTY_WRITE=8, PROPERTY_NOTIFY=16, WRITE_TYPE_DEFAULT=2, WRITE_TYPE_NO_RESPONSE=1; public int props=8|16; public byte[] v; public BluetoothGattDescriptor d=new BluetoothGattDescriptor();
+ public int getProperties(){return props;} public void setWriteType(int t){} public boolean setValue(byte[] x){v=x;return true;} public byte[] getValue(){return v;} public BluetoothGattDescriptor getDescriptor(UUID u){return d;} }

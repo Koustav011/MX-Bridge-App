@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drives the installed app on an emulator. Never part of a release. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="mouseswitcher.devicetest" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
+    <application android:label="MX Bridge device test"><uses-library android:name="android.test.runner" android:required="false" /></application>
+    <instrumentation android:name="mouseswitcher.tablet.DeviceTest" android:targetPackage="mouseswitcher.studio" android:label="MX Bridge device test" />
+</manifest>

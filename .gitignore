@@ -1,0 +1,17 @@
+out/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+signing.*
+settings-*.txt
+built.txt
+*.exe
+*.apk
+*.ipa
+*.zip
+.DS_Store
+xcuserdata/
+DerivedData/
+.build/
+__pycache__/

@@ -1,0 +1,2 @@
+package android.content;
+public class Intent { public static final int FLAG_RECEIVER_FOREGROUND=1; public String action; int slot=-99; public Object device; public Intent(){} public Intent(Context c,Class<?> k){} public Intent setAction(String a){action=a;return this;} public String getAction(){return action;} public Intent putExtra(String k,int v){slot=v;return this;} public int getIntExtra(String k,int d){return slot==-99?d:slot;} public Intent addFlags(int f){return this;} @SuppressWarnings("unchecked") public <T> T getParcelableExtra(String k){return (T)device;} }

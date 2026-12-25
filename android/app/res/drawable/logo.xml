@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by make_layouts.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="36dp" android:height="36dp" android:viewportWidth="36" android:viewportHeight="36">
+    <path android:fillColor="#FFA34D2D" android:pathData="M11,0h14a11,11 0 0,1 11,11v14a11,11 0 0,1 -11,11H11a11,11 0 0,1 -11,-11V11a11,11 0 0,1 11,-11z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M8,24V14a5,5 0 0,1 10,0v8a5,5 0 0,0 10,0V12" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M13,24V16M23,12V20" />
+</vector>

@@ -1,0 +1,64 @@
+package mouseswitcher.tablet;
+import android.appwidget.AppWidgetManager; import android.content.Context; import android.provider.Settings; import android.widget.RemoteViews; import java.io.File; import java.nio.file.Files; import java.util.*;
+/** The Control Center: themes, trying things out, and settings files. The page itself is looked at on an emulator. */
+class Center {
+  static void eq(Object a,Object b,String w){ Tests.eq(a,b,w); }
+  static String text(File f) throws Exception { return new String(Files.readAllBytes(f.toPath()),"UTF-8"); }
+  static File[] files(String kind){ File[] f=new File(System.getProperty("profiles","../tests/profiles"),kind).listFiles(); Arrays.sort(f); return f; }
+  static String refused(String t){ try{ Profile.read(t); return null; }catch(Profile.Refused e){ return e.getMessage(); } }
+
+  static void run() throws Exception {
+    Tests.Sim s=new Tests.Sim(); Context c=Tests.tab(s); Memory m=new Memory(c); Job.read(c); AppWidgetManager w=AppWidgetManager.getInstance(c);
+
+    // an update from 2.1: nothing chosen yet, or the old choices, and it looks as it did
+    eq(m.skin()+" "+m.theme()+" "+SwitchWidget.theme(m),"0 0 auto","Studio, as the system, after the update"); for(int t=0;t<3;t++){ m.choose("theme",t); eq(SwitchWidget.theme(m),SwitchWidget.THEMES[t],"2.1's choice kept"); } m.choose("solid",85); m.choose("gap",30); SwitchWidget.show(c,null,-1); eq(w.last.get("card","setImageAlpha"),216,"2.1's card kept"); eq(w.last.get("background","top"),60,"2.1's space kept"); m.reset();
+
+    // every theme in every colour, size and state; the mouse is never spoken to
+    int moves=s.moves.size(), asked=s.asked; Set<String> layouts=new TreeSet<String>();
+    String[] sizes={"wide","mid","tall","bar","mini"};
+    for(int k=0;k<6;k++) for(int t=0;t<4;t++) for(String z:sizes){ m.choose("skin",k); m.choose("theme",t); String tone=t==3?(k==1||k==2||k==5?"dark":"light"):SwitchWidget.THEMES[t], name="w_"+z+"_"+(k==0?"":SwitchWidget.SKINS[k]+"_")+tone;
+      for(int busy=-2;busy<3;busy++) for(int pic=0;pic<2;pic++){ m.choose("picture",pic); m.choose("battery",1-pic); RemoteViews v=SwitchWidget.views(c,z,busy==0?"A message":null,busy,busy==1?2:-1); if(!v.layout.equals(name)) eq(v.layout,name,"layout"); layouts.add(v.layout); }
+      m.choose("picture",1); m.choose("battery",1); m.here(); RemoteViews v=SwitchWidget.views(c,z,null,-1,-1); eq(v.get("r3_on","visible")+" "+v.get("r3_sent","visible")+" "+v.get("r1_on","visible"),"0 8 8",name+" shows the confirmed device"); eq(v.get("r3_on","says"),"Connected. The mouse is on Galaxy Tab",name+" in words");
+      m.sentTo(0); v=SwitchWidget.views(c,z,null,-1,-1); eq(v.get("r1_sent","visible")+" "+v.get("r1_on","visible")+" "+v.get("r3_on","visible"),"0 8 8",name+": sent is not connected"); m.here(); eq(v.get("r1_sent","tap"),"tap0",name+" can be tapped"); }
+    eq(layouts.size(),18*5,"ninety layouts"); eq(s.moves.size(),moves,"changing themes sends no switch"); eq(s.asked,asked,"and asks nothing"); m.reset(); SwitchWidget.show(c,null,-1); eq(w.last.land==null?w.last.layout:w.last.land.layout,"w_wide_auto","reset goes back to Studio");
+
+    // gauges and figures
+    int[][] steps={{-1,0},{0,0},{1,1},{2,1},{50,10},{99,20},{100,20}}; for(int[] x:steps) eq(SwitchWidget.step(x[0],20),x[1],"gauge at "+x[0]); eq(SwitchWidget.step(4,10),1,"one lamp for a little"); eq(SwitchWidget.step(82,10),8,"eight lamps");
+    Memory d=m.trial(); d.choose("theme",3); d.choose("skin",5); RemoteViews v=SwitchWidget.views(c,d.scene(1,-1,100,1,0),"wide",null,-1,-1,false); eq(v.get("dot1_ink","image")+" "+v.get("dot2_ink","image")+" "+v.get("dot3_ink","image")+" "+v.get("dot4_ink","image")+" "+v.get("seg_ink","image"),"dot_1 dot_0 dot_0 dot_pc seg_10","100% in dots"); eq(v.get("r1_off","tap"),null,"the preview can't be tapped"); eq(v.get("battery","tap"),null,"nowhere"); eq(v.get("mark","tap"),null,"not even the mouse");
+    v=SwitchWidget.views(c,d.scene(1,-1,-1,1,0),"wide",null,-1,-1,false); eq(v.get("dot1_quiet","image")+" "+v.get("dot3_quiet","visible")+" "+v.get("seg_quiet","image"),"dot_dash 8 seg_0","no figure, no lamps"); eq(v.get("status_quiet","text"),"Unavailable","and says so"); v=SwitchWidget.views(c,d.scene(1,-1,7,1,0),"tall",null,-1,-1,false); eq(v.get("dot1_critical","image")+" "+v.get("dot2_critical","visible"),"dot_7 8","one figure");
+    d.choose("skin",2); v=SwitchWidget.views(c,d.scene(1,-1,15,1,0),"mid",null,-1,-1,false); eq(v.get("level_low","image")+" "+v.get("level_ink","visible")+" "+v.get("battery_icon","visible"),"dial_3 8 8","ring at 15%"); v=SwitchWidget.views(c,d.scene(1,-1,15,2,0),"mid",null,-1,-1,false); eq(v.get("battery_icon","visible")+" "+v.get("battery_icon","image"),"0 bat_bolt_iris_dark","a bolt only while charging"); eq(v.get("mark","visible"),0,"ring shown"); d.choose("picture",0); eq(SwitchWidget.views(c,d,"mid",null,-1,-1,false).get("mark","visible"),8,"no picture if you say so"); d.choose("picture",1);
+    d.choose("skin",4); d.choose("solid",100); v=SwitchWidget.views(c,d,"mid",null,-1,-1,false); eq(v.get("card","setImageAlpha"),224,"Glacier is frosted"); d.choose("battery",0); v=SwitchWidget.views(c,d,"mid",null,-1,-1,false); eq(v.get("level_quiet","visible"),8,"battery off: nothing in the mouse"); Settings.Secure.strong=1; eq(SwitchWidget.views(c,d,"mid",null,-1,-1,false).get("card","setImageAlpha"),255,"solid for someone who needs strong text"); Settings.Secure.strong=0;
+
+    // trying out, applying, cancelling
+    m.rename(0,"Office"); m.choose("skin",3); Memory draft=m.trial(); eq(draft.sameAs(m),true,"a new trial is the same"); draft.choose("skin",1); draft.choose("theme",Memory.DARK); draft.rename(1,"Den"); draft.icon(2,Memory.LAPTOP); draft.listen(false); draft.choose("low",0);
+    eq(m.skin()+" "+m.name(1)+" "+m.listen()+" "+m.on("low",true),"3 SECOND-PC-WITH-A-LONG-NAME true true","the widget keeps its own until you apply"); eq(draft.sameAs(m),false,"different"); eq(new Memory(c).skin(),3,"cancel leaves everything");
+    c.p.full=true; eq(m.take(draft),false,"can't be saved"); eq(m.skin()+" "+m.name(1),"3 SECOND-PC-WITH-A-LONG-NAME","then nothing has changed"); c.p.full=false; eq(m.take(draft),true,"applied"); eq(new Memory(c).skin()+" "+m.theme()+" "+m.name(1)+" "+m.icon(2)+" "+m.listen()+" "+m.on("low",true),"1 2 Den 4 false false","all of it, also after a restart"); eq(draft.sameAs(m),true,"nothing left to apply");
+    Memory back=new Memory(c,draft.draft()); eq(back.sameAs(m),true,"a trial survives turning the screen"); draft=m.trial(); m.battery(Mouse.Power.of(0x1004,new int[]{33,4,0,0})); eq(draft.percent(),33,"a trial sees the mouse's news"); draft.reset(); eq(draft.skin()+" "+draft.name(0)+" "+draft.name(1)+" "+draft.icon(2)+" "+draft.listen(),"0 Office Den 4 false","reset keeps names, pictures and listening"); eq(m.skin(),1,"and waits for Apply"); m.take(draft); eq(m.skin()+" "+m.on("low",true),"0 true","reset applied");
+    w.all.clear(); m.choose("skin",5); w.ids=new int[]{7,8,9}; SwitchWidget.show(c,null,-1); eq(w.all.size(),3,"every copy of the widget is redrawn"); for(RemoteViews x:w.all) eq((x.land==null?x:x.land).layout,"w_wide_signal_auto","in the new theme"); w.ids=new int[]{7}; m.reset();
+    c.p.edit().putInt("set.skin",77).putInt("set.theme",-4).putInt("icon0",9).apply(); eq(m.skin()+" "+m.theme()+" "+m.icon(0),"0 0 2","nonsense in the settings is ignored"); m.reset(); c.p.edit().remove("icon0").apply();
+    m.rename(0,"Work laptop"); eq(m.icon(0),Memory.LAPTOP,"laptop guessed"); m.rename(0,"Pixel phone"); eq(m.icon(0),Memory.PHONE,"phone guessed"); m.rename(0,"");
+
+    // files, the same set the Windows app reads
+    for(File f:files("valid")){ eq(refused(text(f)),null,"reads "+f.getName()); Map<String,Profile> all=Profile.read(text(f)); String again=Profile.write(all,"windows"); eq(Profile.write(Profile.read(again),"windows"),again,"writes the same again: "+f.getName()); }
+    for(String kind:new String[]{"invalid","strict"}) for(File f:files(kind)){ Map<String,Object> was=new HashMap<String,Object>(c.p.m); String why=refused(text(f)); eq(why!=null&&why.length()>10,true,"refuses "+f.getName()); eq(c.p.m,was,"and changes nothing"); }
+    eq(refused(text(new File(files("invalid")[0].getParentFile(),"shortcut-twice.json"))),"Each shortcut must be unique.","says why"); eq(refused("\uFEFF"+text(files("valid")[0])),null,"a file from Notepad");
+
+    // out and in again
+    m.choose("skin",2); m.choose("theme",Memory.ORIGINAL); m.choose("solid",70); m.choose("gap",0); m.choose("refresh",-1); m.choose("full",1); m.rename(1,"L\u00f6 \"Tab\" \u0995\ud83d\udda5"); String out=Profile.export(m,false); Profile p=Profile.read(out).get("androidTablet"); eq(p.theme+" "+p.mode+" "+p.opacity+" "+p.tabletGap+" "+p.refresh+" "+p.full,"iris signature 70 none off true","exported"); eq(p.label[1],m.ownName(1),"any letters"); eq(p.label[0]+p.label[2],"","a name from the mouse isn't written out");
+    for(String no:new String[]{"DESKTOP-ONE","Galaxy Tab","address","percent","33","sentAt","\"M\""}) eq(out.contains(no),false,"not in the file: "+no); eq(Profile.read(out).get("windows").theme+" "+Profile.read(out).get("windows").label[1],"iris ","the others get the theme and no names");
+    Memory same=m.trial(); p.takeAll(same,false,true); eq(same.sameAs(m),true,"your own file changes nothing"); eq(Profile.differences(m,same).size(),0,"and says so");
+    Context c2=Tests.tab(new Tests.Sim()); Memory other=new Memory(c2); Job.read(c2); Memory t=other.trial(); p.takeTheme(t); other.take(t); eq(other.skin()+" "+other.theme()+" "+other.choice("solid",100)+" "+other.ownName(1),"2 3 100 ","only the theme"); t=other.trial(); p.listen=false; p.takeAll(t,false,false); eq(t.listen(),true,"listening needs its own yes"); p.takeAll(t,false,true); eq(t.listen(),false,"with it"); eq(Profile.differences(other,t).size()>4,true,"a summary first"); eq(other.choice("solid",100),100,"nothing taken before Apply");
+    other.keepBeforeImport(); other.take(t); eq(other.name(1).startsWith("L\u00f6"),true,"taken"); eq(other.hasBeforeImport(),true,"one step back"); t=other.trial(); t.takeBeforeImport(); eq(t.choice("solid",0)+" "+t.name(1)+" "+t.skin()+" "+t.listen(),"100 SECOND-PC-WITH-A-LONG-NAME 2 true","brought back"); eq(other.choice("solid",0),70,"into the trial only");
+    Profile phone=Profile.read(Profile.export(m,true)).get("androidPhone"); eq(phone.phoneLayout,"compact","phone layout"); t=other.trial(); int gap=t.choice("gap",20); phone.phoneLayout="mini"; phone.takeAll(t,true,false); eq(t.choice("phone",1)+" "+(t.choice("gap",20)==gap),"0 true","a phone takes its layout and leaves the tablet's space");
+    // on a phone: three sizes, never more than the person wants
+    int[][] on={{150,76,2},{330,76,1},{330,160,1},{330,160,2},{330,76,2},{330,300,2},{330,300,0},{0,0,1}}; String[] is={"icons","chip","chip","card","chip","tall","icons","chip"}; for(int i=0;i<on.length;i++) eq(SwitchWidget.small(on[i][0],on[i][1],on[i][2]),is[i],"phone "+on[i][0]+" x "+on[i][1]+", at most "+on[i][2]);
+    android.content.res.Configuration.width=390; w.size.m.clear(); w.size.m.put("mw",330); w.size.m.put("xh",160); w.size.m.put("xw",330); w.size.m.put("mh",160); m.here(); SwitchWidget.show(c,null,-1); eq(w.last.layout+" "+w.last.get("background","top"),"w_chip_iris_dark 0","4 x 1 on a phone, right to the edge"); m.choose("phone",2); SwitchWidget.show(c,null,-1); eq(w.last.layout,"w_card_iris_dark","everything if you ask for it");
+    for(int k=0;k<6;k++) for(int t0=0;t0<4;t0++) for(String z:new String[]{"icons","chip","card"}){ m.choose("skin",k); m.choose("theme",t0); m.here(); RemoteViews x=SwitchWidget.views(c,z,null,-1,-1); eq(x.get("r3_on","visible")+" "+x.get("r3_on","says"),"0 Connected. The mouse is on Galaxy Tab",x.layout); for(int busy=-2;busy<3;busy++) SwitchWidget.views(c,z,busy==0?"A message":null,busy,busy==1?2:-1); m.sentTo(0); eq(SwitchWidget.views(c,z,null,-1,-1).get("r1_sent","visible"),0,x.layout+": sent"); }
+    android.content.res.Configuration.width=800; w.size.m.clear(); m.here();
+    eq(s.moves.size(),moves,"no file, theme or name ever moved the mouse");
+
+    // fourteen days and nine seconds, without waiting
+    final long[] shift={0}; Clock real=Clock.source; Clock.source=new Clock(){ long millis(){ return super.millis()+shift[0]; } };
+    m.here(); m.battery(Mouse.Power.of(0x1004,new int[]{60,4,0,0})); shift[0]=181*60000L; eq(m.stale(),true,"three hours: older"); shift[0]=14*24*3600000L; eq(m.percent(),60,"fourteen days: still shown"); shift[0]+=61000; eq(m.percent(),-1,"then no more"); shift[0]=0; m.sentTo(0); shift[0]=8900; eq(m.cameBackEarly(),true,"back after 8.9 s: nobody took it"); shift[0]=9100; eq(m.cameBackEarly(),false,"after 9.1 s: sent back on purpose"); Clock.source=real; m.here(); m.reset();
+  }
+}

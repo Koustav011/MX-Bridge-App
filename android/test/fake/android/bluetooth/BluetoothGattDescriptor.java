@@ -1,0 +1,2 @@
+package android.bluetooth;
+public class BluetoothGattDescriptor { public static final byte[] ENABLE_NOTIFICATION_VALUE={1,0}, ENABLE_INDICATION_VALUE={2,0}, DISABLE_NOTIFICATION_VALUE={0,0}; public byte[] v; public boolean setValue(byte[] x){v=x;return true;} }

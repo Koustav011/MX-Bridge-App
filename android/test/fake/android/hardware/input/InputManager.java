@@ -1,0 +1,2 @@
+package android.hardware.input;
+import android.view.InputDevice; public class InputManager { public InputDevice d; public int[] getInputDeviceIds(){return d==null?new int[0]:new int[]{4};} public InputDevice getInputDevice(int i){return d;} }

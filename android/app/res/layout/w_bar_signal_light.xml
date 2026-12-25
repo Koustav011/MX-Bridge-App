@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by make_layouts.py -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_signal_light" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:baselineAligned="false">
+<FrameLayout android:id="@+id/mark" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginStart="12dp" android:layout_gravity="center_vertical">
+
+<ImageView android:id="@+id/mouse" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:src="@drawable/m_mouse" android:tint="@color/signal_light_ink" />
+</FrameLayout>
+<LinearLayout android:id="@+id/battery" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="6dp" android:paddingEnd="10dp">
+<ImageView android:id="@+id/battery_icon" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/bat_none_signal_light" android:visibility="gone" android:layout_marginEnd="5dp" />
+<LinearLayout android:id="@+id/percent_ink" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+<ImageView android:id="@+id/dot1_ink" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_accent_text" />
+<ImageView android:id="@+id/dot2_ink" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_accent_text" />
+<ImageView android:id="@+id/dot3_ink" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_accent_text" android:visibility="gone" />
+<ImageView android:id="@+id/dot4_ink" android:layout_width="12.9dp" android:layout_height="18dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_accent_text" />
+</LinearLayout>
+<ImageView android:id="@+id/seg_ink" android:layout_width="43.8dp" android:layout_height="4.3dp" android:layout_marginTop="3.6dp" android:scaleType="fitXY" android:src="@drawable/seg_0" android:tint="@color/signal_light_accent_text" />
+</LinearLayout>
+<LinearLayout android:id="@+id/percent_quiet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+<ImageView android:id="@+id/dot1_quiet" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_quiet" />
+<ImageView android:id="@+id/dot2_quiet" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_quiet" />
+<ImageView android:id="@+id/dot3_quiet" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_quiet" android:visibility="gone" />
+<ImageView android:id="@+id/dot4_quiet" android:layout_width="12.9dp" android:layout_height="18dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_quiet" />
+</LinearLayout>
+<ImageView android:id="@+id/seg_quiet" android:layout_width="43.8dp" android:layout_height="4.3dp" android:layout_marginTop="3.6dp" android:scaleType="fitXY" android:src="@drawable/seg_0" android:tint="@color/signal_light_quiet" />
+</LinearLayout>
+<LinearLayout android:id="@+id/percent_low" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+<ImageView android:id="@+id/dot1_low" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_orange" />
+<ImageView android:id="@+id/dot2_low" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_orange" />
+<ImageView android:id="@+id/dot3_low" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_orange" android:visibility="gone" />
+<ImageView android:id="@+id/dot4_low" android:layout_width="12.9dp" android:layout_height="18dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_orange" />
+</LinearLayout>
+<ImageView android:id="@+id/seg_low" android:layout_width="43.8dp" android:layout_height="4.3dp" android:layout_marginTop="3.6dp" android:scaleType="fitXY" android:src="@drawable/seg_0" android:tint="@color/signal_light_orange" />
+</LinearLayout>
+<LinearLayout android:id="@+id/percent_critical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+<ImageView android:id="@+id/dot1_critical" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_red" />
+<ImageView android:id="@+id/dot2_critical" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_red" />
+<ImageView android:id="@+id/dot3_critical" android:layout_width="12.9dp" android:layout_height="18dp" android:layout_marginEnd="2.6dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_red" android:visibility="gone" />
+<ImageView android:id="@+id/dot4_critical" android:layout_width="12.9dp" android:layout_height="18dp" android:src="@drawable/dot_dash" android:tint="@color/signal_light_red" />
+</LinearLayout>
+<ImageView android:id="@+id/seg_critical" android:layout_width="43.8dp" android:layout_height="4.3dp" android:layout_marginTop="3.6dp" android:scaleType="fitXY" android:src="@drawable/seg_0" android:tint="@color/signal_light_red" />
+</LinearLayout>
+</LinearLayout>
+<ImageView android:id="@+id/divider" android:layout_width="1dp" android:layout_height="match_parent" android:layout_marginTop="14dp" android:layout_marginBottom="14dp" android:background="@color/signal_light_divider" />
+<LinearLayout android:id="@+id/rows" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false" android:padding="8dp">
+<FrameLayout android:id="@+id/r1" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:layout_marginEnd="2dp">
+<LinearLayout android:id="@+id/r1_on" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_on_signal_light" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<ImageView android:id="@+id/r1_on_mark" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/check" android:tint="@color/signal_light_on_active" android:layout_marginEnd="6dp" />
+<TextView android:id="@+id/r1_on_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:layout_marginEnd="8dp" android:text="1" />
+<TextView android:id="@+id/r1_on_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold"  android:text="" />
+</LinearLayout>
+<LinearLayout android:id="@+id/r1_sent" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_sent_signal_light" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<ImageView android:id="@+id/r1_sent_mark" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/i_arrow" android:tint="@color/signal_light_ink" android:layout_marginEnd="6dp" />
+<TextView android:id="@+id/r1_sent_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginEnd="8dp" android:text="1" />
+<TextView android:id="@+id/r1_sent_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="" />
+</LinearLayout>
+<LinearLayout android:id="@+id/r1_off" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_off_signal_light" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<TextView android:id="@+id/r1_off_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginEnd="8dp" android:text="1" />
+<TextView android:id="@+id/r1_off_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="" />
+<ImageView android:id="@+id/r1_off_warn" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/i_warn" android:tint="@color/signal_light_red" android:visibility="gone" android:layout_marginStart="6dp" />
+<ProgressBar android:id="@+id/r1_off_wait" style="@android:style/Widget.Material.ProgressBar.Small" android:layout_width="18dp" android:layout_height="18dp" android:indeterminateTint="@color/signal_light_accent" android:layout_marginStart="6dp" android:visibility="gone" />
+</LinearLayout>
+</FrameLayout>
+<FrameLayout android:id="@+id/r2" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:layout_marginEnd="2dp">
+<LinearLayout android:id="@+id/r2_on" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_on_signal_light" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<ImageView android:id="@+id/r2_on_mark" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/check" android:tint="@color/signal_light_on_active" android:layout_marginEnd="6dp" />
+<TextView android:id="@+id/r2_on_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:layout_marginEnd="8dp" android:text="2" />
+<TextView android:id="@+id/r2_on_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold"  android:text="" />
+</LinearLayout>
+<LinearLayout android:id="@+id/r2_sent" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_sent_signal_light" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<ImageView android:id="@+id/r2_sent_mark" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/i_arrow" android:tint="@color/signal_light_ink" android:layout_marginEnd="6dp" />
+<TextView android:id="@+id/r2_sent_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginEnd="8dp" android:text="2" />
+<TextView android:id="@+id/r2_sent_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="" />
+</LinearLayout>
+<LinearLayout android:id="@+id/r2_off" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_off_signal_light" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<TextView android:id="@+id/r2_off_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginEnd="8dp" android:text="2" />
+<TextView android:id="@+id/r2_off_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="" />
+<ImageView android:id="@+id/r2_off_warn" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/i_warn" android:tint="@color/signal_light_red" android:visibility="gone" android:layout_marginStart="6dp" />
+<ProgressBar android:id="@+id/r2_off_wait" style="@android:style/Widget.Material.ProgressBar.Small" android:layout_width="18dp" android:layout_height="18dp" android:indeterminateTint="@color/signal_light_accent" android:layout_marginStart="6dp" android:visibility="gone" />
+</LinearLayout>
+</FrameLayout>
+<FrameLayout android:id="@+id/r3" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:layout_marginEnd="2dp">
+<LinearLayout android:id="@+id/r3_on" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_on_signal_light" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<ImageView android:id="@+id/r3_on_mark" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/check" android:tint="@color/signal_light_on_active" android:layout_marginEnd="6dp" />
+<TextView android:id="@+id/r3_on_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:layout_marginEnd="8dp" android:text="3" />
+<TextView android:id="@+id/r3_on_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold"  android:text="" />
+</LinearLayout>
+<LinearLayout android:id="@+id/r3_sent" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_sent_signal_light" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<ImageView android:id="@+id/r3_sent_mark" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/i_arrow" android:tint="@color/signal_light_ink" android:layout_marginEnd="6dp" />
+<TextView android:id="@+id/r3_sent_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginEnd="8dp" android:text="3" />
+<TextView android:id="@+id/r3_sent_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="" />
+</LinearLayout>
+<LinearLayout android:id="@+id/r3_off" android:orientation="horizontal" android:gravity="center" android:background="@drawable/row_off_signal_light" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="4dp" android:paddingEnd="4dp">
+<TextView android:id="@+id/r3_off_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginEnd="8dp" android:text="3" />
+<TextView android:id="@+id/r3_off_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="" />
+<ImageView android:id="@+id/r3_off_warn" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/i_warn" android:tint="@color/signal_light_red" android:visibility="gone" android:layout_marginStart="6dp" />
+<ProgressBar android:id="@+id/r3_off_wait" style="@android:style/Widget.Material.ProgressBar.Small" android:layout_width="18dp" android:layout_height="18dp" android:indeterminateTint="@color/signal_light_accent" android:layout_marginStart="6dp" android:visibility="gone" />
+</LinearLayout>
+</FrameLayout>
+</LinearLayout>
+<TextView android:id="@+id/setup" android:layout_width="0dp" android:layout_height="match_parent" android:textSize="16sp" android:textColor="@color/signal_light_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:visibility="gone" android:layout_weight="57" android:gravity="center" android:text="Tap to set up" />
+</LinearLayout>
+</FrameLayout>

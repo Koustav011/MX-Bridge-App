@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a new widget starts with on a tablet. -->
+<resources>
+    <dimen name="widget_width">460dp</dimen>
+    <dimen name="widget_height">190dp</dimen>
+    <dimen name="widget_least_width">180dp</dimen>
+</resources>

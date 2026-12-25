@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by make_layouts.py -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/graphite_dark_divider"><item><shape><solid android:color="@color/graphite_dark_second" /><corners android:radius="12dp" /></shape></item></ripple>

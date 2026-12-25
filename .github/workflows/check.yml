@@ -1,0 +1,92 @@
+name: Check
+# Started by hand, so that a private copy doesn't use up its free minutes. Everything here is simulated or runs on an emulator: no real mouse.
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: "linux, windows, tablet, androidphone, core, mac, iphone, ipad, or all", default: "all" }
+permissions: { contents: read }      # started by the project's owner only, and it can't change anything here
+jobs:
+  linux:
+    if: contains(inputs.what, 'linux') || inputs.what == 'all'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends mono-mcs mono-runtime libmono-system-windows-forms4.0-cil libmono-system-core4.0-cil xvfb fonts-inter fonts-roboto aapt apksigner zipalign dalvik-exchange libandroid-23-java android-sdk-platform-23
+      - name: Windows code on Mono
+        run: windows/test.sh out/windows
+      - name: The Apple apps' shared code, as a program for the routes
+        run: |
+          docker run --rm -v "$PWD:/r" -w /r/apple/MXBridgeCore swift:6.1-noble swift build --static-swift-stdlib --product RouteHost
+          cp apple/MXBridgeCore/.build/debug/RouteHost /tmp/RouteHost
+      - name: Every route on a virtual mouse
+        run: MXB_APPLE=/tmp/RouteHost bash tests/routes/run.sh out/routes
+      - name: Android code behind stand-ins
+        run: set -o pipefail; bash android/test.sh | tee out/android.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: linux, path: out, retention-days: 7 }
+  windows:
+    if: contains(inputs.what, 'windows') || inputs.what == 'all'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start it as a person does
+        shell: powershell
+        run: windows/smoke.ps1 out/smoke
+      - name: A larger screen, as the tests expect
+        shell: powershell
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+      - name: Every test set on .NET Framework
+        shell: cmd
+        run: windows\test.cmd out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: out, retention-days: 7 }
+  android:
+    if: contains(inputs.what, 'tablet') || contains(inputs.what, 'androidphone') || inputs.what == 'all'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ${{ fromJSON(inputs.what == 'all' && '["tablet","phone"]' || contains(inputs.what, 'tablet') && contains(inputs.what, 'androidphone') && '["tablet","phone"]' || contains(inputs.what, 'tablet') && '["tablet"]' || '["phone"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends aapt apksigner zipalign dalvik-exchange libandroid-23-java android-sdk-platform-23
+      - name: Build with a throw-away key
+        run: |
+          echo "throw-away-$RANDOM" > /tmp/pass
+          keytool -genkeypair -keystore /tmp/ci.keystore -storepass:file /tmp/pass -keypass:file /tmp/pass -alias ci -keyalg RSA -keysize 2048 -validity 30 -dname "CN=CI test only"
+          bash android/build.sh /tmp/ci.keystore /tmp/pass
+          bash android/device/build.sh /tmp/ci.keystore /tmp/pass
+      - name: Room for the emulator
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.kind == 'tablet' && 'pixel_tablet' || 'pixel_6' }}
+          disk-size: 3072M
+          cores: 4
+          emulator-boot-timeout: 420
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash android/device/run.sh "$GITHUB_WORKSPACE/out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.kind }}-results", path: out, retention-days: 7 }
+  apple:
+    if: contains(inputs.what, 'core') || contains(inputs.what, 'mac') || contains(inputs.what, 'iphone') || contains(inputs.what, 'ipad') || inputs.what == 'all'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the Apple apps
+        env: { WHAT: "${{ inputs.what }}" }
+        run: bash apple/check.sh out/apple $([ "$WHAT" = all ] || echo "$WHAT" | tr , ' ')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apple, path: out/apple, retention-days: 7 }

@@ -1,0 +1,2 @@
+package android.bluetooth;
+import java.util.*; public class BluetoothAdapter { public boolean on=true; public Set<BluetoothDevice> bonded=new LinkedHashSet<BluetoothDevice>(); public boolean isEnabled(){return on;} public Set<BluetoothDevice> getBondedDevices(){return bonded;} }

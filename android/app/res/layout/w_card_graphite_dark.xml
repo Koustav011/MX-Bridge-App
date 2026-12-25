@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by make_layouts.py -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_graphite_dark" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:baselineAligned="false">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="8dp" android:paddingBottom="4dp">
+<FrameLayout android:id="@+id/mark" android:layout_width="32dp" android:layout_height="32dp" >
+
+<ImageView android:id="@+id/mouse" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:src="@drawable/m_mouse" android:tint="@color/graphite_dark_ink" />
+</FrameLayout>
+<LinearLayout android:id="@+id/left" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp" android:layout_marginEnd="8dp">
+<TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="MX Master 3S" />
+<TextView android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_accent_text" android:fontFamily="sans-serif" android:maxLines="3" android:ellipsize="end" android:includeFontPadding="false" android:visibility="gone"  android:text="" />
+<TextView android:id="@+id/status_accent" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/graphite_dark_accent_text" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:visibility="gone"  android:text="" />
+<TextView android:id="@+id/status_quiet" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/graphite_dark_quiet" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="" />
+</LinearLayout>
+<LinearLayout android:id="@+id/battery" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="34dp" android:gravity="center_vertical" android:orientation="horizontal" >
+<ImageView android:id="@+id/battery_icon" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/bat_none_graphite_dark" android:layout_marginEnd="6dp" />
+<TextView android:id="@+id/percent_ink" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="17sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false"  android:text="--%" />
+<TextView android:id="@+id/percent_quiet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="17sp" android:textColor="@color/graphite_dark_quiet" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:visibility="gone"  android:text="--%" />
+<TextView android:id="@+id/percent_low" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="17sp" android:textColor="@color/graphite_dark_orange" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:visibility="gone"  android:text="--%" />
+<TextView android:id="@+id/percent_critical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="17sp" android:textColor="@color/graphite_dark_red" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:visibility="gone"  android:text="--%" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:baselineAligned="false" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="2dp" android:paddingBottom="8dp">
+<FrameLayout android:id="@+id/r1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:minWidth="48dp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp">
+<FrameLayout android:id="@+id/r1_on" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_on_graphite_dark" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r1_on_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_on_active"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r1_on_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_on_active" android:fontFamily="sans-serif" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r1_on_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="1" />
+<ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/tick_graphite_dark" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+<FrameLayout android:id="@+id/r1_sent" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_sent_graphite_dark" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r1_sent_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_ink"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r1_sent_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r1_sent_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:background="@drawable/key_graphite_dark" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="1" />
+<ImageView android:id="@+id/r1_sent_mark" android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/i_arrow" android:tint="@color/graphite_dark_ink" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+<FrameLayout android:id="@+id/r1_off" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_off_graphite_dark">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r1_off_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_ink"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r1_off_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r1_off_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:background="@drawable/key_graphite_dark" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="1" />
+<ImageView android:id="@+id/r1_off_warn" android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/i_warn" android:tint="@color/graphite_dark_red" android:visibility="gone" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+<ProgressBar android:id="@+id/r1_off_wait" style="@android:style/Widget.Material.ProgressBar.Small" android:layout_width="15dp" android:layout_height="15dp" android:indeterminateTint="@color/graphite_dark_accent" android:visibility="gone" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+</FrameLayout>
+<FrameLayout android:id="@+id/r2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:minWidth="48dp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp">
+<FrameLayout android:id="@+id/r2_on" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_on_graphite_dark" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r2_on_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_on_active"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r2_on_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_on_active" android:fontFamily="sans-serif" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r2_on_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="2" />
+<ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/tick_graphite_dark" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+<FrameLayout android:id="@+id/r2_sent" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_sent_graphite_dark" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r2_sent_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_ink"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r2_sent_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r2_sent_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:background="@drawable/key_graphite_dark" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="2" />
+<ImageView android:id="@+id/r2_sent_mark" android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/i_arrow" android:tint="@color/graphite_dark_ink" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+<FrameLayout android:id="@+id/r2_off" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_off_graphite_dark">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r2_off_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_ink"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r2_off_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r2_off_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:background="@drawable/key_graphite_dark" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="2" />
+<ImageView android:id="@+id/r2_off_warn" android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/i_warn" android:tint="@color/graphite_dark_red" android:visibility="gone" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+<ProgressBar android:id="@+id/r2_off_wait" style="@android:style/Widget.Material.ProgressBar.Small" android:layout_width="15dp" android:layout_height="15dp" android:indeterminateTint="@color/graphite_dark_accent" android:visibility="gone" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+</FrameLayout>
+<FrameLayout android:id="@+id/r3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:minWidth="48dp" android:layout_marginStart="4dp" android:layout_marginEnd="4dp">
+<FrameLayout android:id="@+id/r3_on" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_on_graphite_dark" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r3_on_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_on_active"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r3_on_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_on_active" android:fontFamily="sans-serif" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r3_on_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_on_active" android:fontFamily="sans-serif" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:textStyle="bold" android:gravity="center" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="3" />
+<ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/tick_graphite_dark" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+<FrameLayout android:id="@+id/r3_sent" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_sent_graphite_dark" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r3_sent_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_ink"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r3_sent_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r3_sent_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:background="@drawable/key_graphite_dark" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="3" />
+<ImageView android:id="@+id/r3_sent_mark" android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/i_arrow" android:tint="@color/graphite_dark_ink" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+<FrameLayout android:id="@+id/r3_off" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/row_off_graphite_dark">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:paddingStart="5dp" android:paddingEnd="5dp" android:paddingTop="4dp">
+<ImageView android:id="@+id/r3_off_icon" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/i_monitor" android:tint="@color/graphite_dark_ink"  />
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:id="@+id/r3_off_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:maxLines="2" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:text="" />
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/r3_off_number" android:layout_width="21dp" android:layout_height="21dp" android:textSize="11sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:gravity="center" android:background="@drawable/key_graphite_dark" android:layout_gravity="top|start" android:layout_marginStart="7dp" android:layout_marginTop="6dp" android:text="3" />
+<ImageView android:id="@+id/r3_off_warn" android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/i_warn" android:tint="@color/graphite_dark_red" android:visibility="gone" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+<ProgressBar android:id="@+id/r3_off_wait" style="@android:style/Widget.Material.ProgressBar.Small" android:layout_width="15dp" android:layout_height="15dp" android:indeterminateTint="@color/graphite_dark_accent" android:visibility="gone" android:layout_gravity="top|end" android:layout_marginTop="7dp" android:layout_marginEnd="8dp" />
+</FrameLayout>
+</FrameLayout>
+</LinearLayout>
+<TextView android:id="@+id/setup" android:layout_width="match_parent" android:layout_height="0dp" android:textSize="16sp" android:textColor="@color/graphite_dark_ink" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" android:visibility="gone" android:layout_weight="57" android:gravity="center" android:text="Tap to set up" />
+</LinearLayout>
+</FrameLayout>

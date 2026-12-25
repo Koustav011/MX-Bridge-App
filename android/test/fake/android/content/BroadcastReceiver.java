@@ -1,0 +1,2 @@
+package android.content;
+public abstract class BroadcastReceiver { public static final java.util.concurrent.atomic.AtomicInteger open=new java.util.concurrent.atomic.AtomicInteger(); public abstract void onReceive(Context c,Intent i); public PendingResult goAsync(){open.incrementAndGet();return new PendingResult();} public static class PendingResult { public void finish(){open.decrementAndGet();} } }

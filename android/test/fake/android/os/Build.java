@@ -1,0 +1,2 @@
+package android.os;
+public class Build { public static String MANUFACTURER="samsung", MODEL="SM-TEST"; public static class VERSION { public static int SDK_INT=34; public static String RELEASE="14"; } }

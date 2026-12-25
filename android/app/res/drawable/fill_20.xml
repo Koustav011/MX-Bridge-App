@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by make_layouts.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12.00,2.40L8.90,3.20L7.77,4.00L7.00,4.80L6.46,5.60L6.07,6.40L5.80,7.20L5.65,8.00L5.60,8.80L5.60,9.60L5.60,10.40L5.60,11.20L5.60,12.00L5.60,12.80L5.60,13.60L5.60,14.40L5.60,15.20L5.65,16.00L5.80,16.80L6.07,17.60L6.46,18.40L7.00,19.20L7.77,20.00L8.90,20.80L12.00,21.60L12.00,21.60L15.10,20.80L16.23,20.00L17.00,19.20L17.54,18.40L17.93,17.60L18.20,16.80L18.35,16.00L18.40,15.20L18.40,14.40L18.40,13.60L18.40,12.80L18.40,12.00L18.40,11.20L18.40,10.40L18.40,9.60L18.40,8.80L18.35,8.00L18.20,7.20L17.93,6.40L17.54,5.60L17.00,4.80L16.23,4.00L15.10,3.20L12.00,2.40z" />
+</vector>

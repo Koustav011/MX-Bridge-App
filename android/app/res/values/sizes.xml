@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a new widget starts with: 4 x 1 on a phone. Down to 2 x 1. -->
+<resources>
+    <dimen name="widget_width">250dp</dimen>
+    <dimen name="widget_height">56dp</dimen>
+    <dimen name="widget_least_width">110dp</dimen>
+</resources>

@@ -1,0 +1,2 @@
+package android.view;
+public class InputDevice { public static final int SOURCE_MOUSE=0x2002; public int vendor=0x046D; public int getVendorId(){return vendor;} public boolean supportsSource(int s){return true;} }

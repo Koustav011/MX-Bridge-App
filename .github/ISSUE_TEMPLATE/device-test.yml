@@ -1,0 +1,40 @@
+name: Device test
+description: You tried MX Bridge on real devices
+labels: [device test]
+body:
+  - type: markdown
+    attributes: { value: "Thank you. Please leave out names, addresses and serial numbers." }
+  - type: dropdown
+    id: from
+    attributes: { label: Device A, options: [Windows, Android tablet, Android phone, Mac, iPhone, iPad] }
+    validations: { required: true }
+  - type: dropdown
+    id: to
+    attributes: { label: Device B, options: [Windows, Android tablet, Android phone, Mac, iPhone, iPad] }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Models and system versions, placeholder: "Surface Laptop 5, Windows 11 24H2 / Pixel 8, Android 15" }
+    validations: { required: true }
+  - type: input
+    id: mouse
+    attributes: { label: Mouse and connection, placeholder: "MX Master 3S, Bluetooth on both" }
+    validations: { required: true }
+  - type: input
+    id: app
+    attributes: { label: MX Bridge version, placeholder: "2.2.1" }
+    validations: { required: true }
+  - type: dropdown
+    id: ab
+    attributes: { label: "A to B", options: [Works every time, Works sometimes, Doesn't work, Not tried] }
+    validations: { required: true }
+  - type: dropdown
+    id: ba
+    attributes: { label: "B to A", options: [Works every time, Works sometimes, Doesn't work, Not tried] }
+    validations: { required: true }
+  - type: textarea
+    id: said
+    attributes: { label: What the check said, description: "Copy it from the app, without names you don't want to share." }
+  - type: textarea
+    id: more
+    attributes: { label: Anything else }

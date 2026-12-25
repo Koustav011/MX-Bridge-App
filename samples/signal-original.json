@@ -1,0 +1,235 @@
+{
+  "format": "mx-bridge.profiles",
+  "version": 1,
+  "profiles": {
+    "windows": {
+      "theme": "signal",
+      "mode": "signature",
+      "size": "medium",
+      "opacity": 100,
+      "tabletGap": "normal",
+      "showMouse": true,
+      "showBattery": true,
+      "motion": "system",
+      "compact": false,
+      "delay": 1.5,
+      "alwaysOnTop": true,
+      "startAtLogin": false,
+      "tray": false,
+      "listen": true,
+      "phoneLayout": "compact",
+      "refresh": "30",
+      "low": true,
+      "critical": true,
+      "full": false,
+      "channels": [
+        {
+          "label": "Work PC",
+          "icon": "pc",
+          "shortcut": "Ctrl+Alt+1"
+        },
+        {
+          "label": "Tablet",
+          "icon": "tab",
+          "shortcut": "Ctrl+Alt+2"
+        },
+        {
+          "label": "Laptop",
+          "icon": "mac",
+          "shortcut": "Ctrl+Alt+3"
+        }
+      ]
+    },
+    "androidTablet": {
+      "theme": "signal",
+      "mode": "signature",
+      "size": "medium",
+      "opacity": 100,
+      "tabletGap": "normal",
+      "showMouse": true,
+      "showBattery": true,
+      "motion": "system",
+      "compact": false,
+      "delay": 1.5,
+      "alwaysOnTop": true,
+      "startAtLogin": false,
+      "tray": false,
+      "listen": true,
+      "phoneLayout": "compact",
+      "refresh": "30",
+      "low": true,
+      "critical": true,
+      "full": false,
+      "channels": [
+        {
+          "label": "Work PC",
+          "icon": "pc",
+          "shortcut": ""
+        },
+        {
+          "label": "Tablet",
+          "icon": "tab",
+          "shortcut": ""
+        },
+        {
+          "label": "Laptop",
+          "icon": "mac",
+          "shortcut": ""
+        }
+      ]
+    },
+    "androidPhone": {
+      "theme": "signal",
+      "mode": "signature",
+      "size": "medium",
+      "opacity": 100,
+      "tabletGap": "normal",
+      "showMouse": true,
+      "showBattery": true,
+      "motion": "system",
+      "compact": false,
+      "delay": 1.5,
+      "alwaysOnTop": true,
+      "startAtLogin": false,
+      "tray": false,
+      "listen": true,
+      "phoneLayout": "compact",
+      "refresh": "30",
+      "low": true,
+      "critical": true,
+      "full": false,
+      "channels": [
+        {
+          "label": "Work PC",
+          "icon": "pc",
+          "shortcut": ""
+        },
+        {
+          "label": "Tablet",
+          "icon": "tab",
+          "shortcut": ""
+        },
+        {
+          "label": "Laptop",
+          "icon": "mac",
+          "shortcut": ""
+        }
+      ]
+    },
+    "macOS": {
+      "theme": "signal",
+      "mode": "signature",
+      "size": "medium",
+      "opacity": 100,
+      "tabletGap": "normal",
+      "showMouse": true,
+      "showBattery": true,
+      "motion": "system",
+      "compact": false,
+      "delay": 1.5,
+      "alwaysOnTop": true,
+      "startAtLogin": false,
+      "tray": false,
+      "listen": true,
+      "phoneLayout": "compact",
+      "refresh": "30",
+      "low": true,
+      "critical": true,
+      "full": false,
+      "channels": [
+        {
+          "label": "Work PC",
+          "icon": "pc",
+          "shortcut": ""
+        },
+        {
+          "label": "Tablet",
+          "icon": "tab",
+          "shortcut": ""
+        },
+        {
+          "label": "Laptop",
+          "icon": "mac",
+          "shortcut": ""
+        }
+      ]
+    },
+    "iPhone": {
+      "theme": "signal",
+      "mode": "signature",
+      "size": "medium",
+      "opacity": 100,
+      "tabletGap": "normal",
+      "showMouse": true,
+      "showBattery": true,
+      "motion": "system",
+      "compact": false,
+      "delay": 1.5,
+      "alwaysOnTop": true,
+      "startAtLogin": false,
+      "tray": false,
+      "listen": true,
+      "phoneLayout": "compact",
+      "refresh": "30",
+      "low": true,
+      "critical": true,
+      "full": false,
+      "channels": [
+        {
+          "label": "Work PC",
+          "icon": "pc",
+          "shortcut": ""
+        },
+        {
+          "label": "Tablet",
+          "icon": "tab",
+          "shortcut": ""
+        },
+        {
+          "label": "Laptop",
+          "icon": "mac",
+          "shortcut": ""
+        }
+      ]
+    },
+    "iPad": {
+      "theme": "signal",
+      "mode": "signature",
+      "size": "medium",
+      "opacity": 100,
+      "tabletGap": "normal",
+      "showMouse": true,
+      "showBattery": true,
+      "motion": "system",
+      "compact": false,
+      "delay": 1.5,
+      "alwaysOnTop": true,
+      "startAtLogin": false,
+      "tray": false,
+      "listen": true,
+      "phoneLayout": "compact",
+      "refresh": "30",
+      "low": true,
+      "critical": true,
+      "full": false,
+      "channels": [
+        {
+          "label": "Work PC",
+          "icon": "pc",
+          "shortcut": ""
+        },
+        {
+          "label": "Tablet",
+          "icon": "tab",
+          "shortcut": ""
+        },
+        {
+          "label": "Laptop",
+          "icon": "mac",
+          "shortcut": ""
+        }
+      ]
+    }
+  },
+  "last": "windows"
+}
